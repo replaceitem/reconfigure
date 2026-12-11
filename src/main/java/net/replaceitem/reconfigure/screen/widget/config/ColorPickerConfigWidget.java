@@ -184,7 +184,7 @@ public class ColorPickerConfigWidget extends PropertyConfigWidget<Integer> {
     private void setOpen(boolean open) {
         this.isOpen = open;
         this.setContentHeight(DEFAULT_HEIGHT + (open ? EXPANSION_HEIGHT + INNER_PADDING : 0));
-        this.grid.visitWidgets(clickableWidget -> clickableWidget.visible = open);
+        this.grid.visitWidgets(clickableWidget -> clickableWidget.setVisible(open));
         this.parent.reposition();
     }
 

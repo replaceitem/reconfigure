@@ -19,7 +19,7 @@ public class ColorPreviewWidget extends AbstractWidget {
     }
 
     @Override
-    protected void extractWidgetRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float a) {
+    protected void extractWidgetRenderState(GuiGraphicsExtractor graphics) {
         graphics.fill(getX(), getY(), getRight(), getBottom(), isHovered ? CommonColors.WHITE : CommonColors.GRAY);
         if(ARGB.alpha(color) < 255) {
             graphics.fill(getX()+1, getY()+1, getRight()-1, getBottom()-1, CommonColors.WHITE);

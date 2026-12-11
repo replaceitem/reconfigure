@@ -13,9 +13,11 @@ import net.minecraft.network.chat.Component;
 import net.replaceitem.reconfigure.Reconfigure;
 import net.replaceitem.reconfigure.api.ValidationException;
 import net.replaceitem.reconfigure.config.ConfigImpl;
+import net.replaceitem.reconfigure.config.widget.ConfigTabImpl;
 import org.jspecify.annotations.Nullable;
 
-import java.util.Arrays;
+import java.util.ArrayList;
+import java.util.List;
 import java.util.Objects;
 
 public class ConfigScreen extends Screen {
@@ -27,7 +29,7 @@ public class ConfigScreen extends Screen {
     private final HeaderAndFooterLayout threePartsLayoutWidget = new HeaderAndFooterLayout(this);
     @Nullable
     private Button saveButton;
-    private ConfigScreenTab[] tabs = {};
+    private List<ConfigScreenTab> tabs = new ArrayList<>(0);
 
     public ConfigScreen(ConfigImpl config, @Nullable Screen parent) {
         super(config.getTitle());
@@ -37,15 +39,15 @@ public class ConfigScreen extends Screen {
 
     @Override
     protected void init() {
-        tabs = this.config.getTabs().stream()
-                .map(configTab -> new ConfigScreenTab(configTab, Objects.requireNonNull(minecraft)))
-                .toArray(ConfigScreenTab[]::new);
-        for (ConfigScreenTab tab : this.tabs) {
-            tab.addWidgetChangedListener(this::anyWidgetChanged);
+        var tabBuilder = MenuTabBar.builder(this.tabManager, this.width);
+        tabs = new ArrayList<>(this.config.getTabs().size());
+        for (ConfigTabImpl configTab : this.config.getTabs()) {
+            var screenTab = new ConfigScreenTab(configTab, Objects.requireNonNull(minecraft));
+            screenTab.addWidgetChangedListener(this::anyWidgetChanged);
+            tabBuilder.addTab(configTab.getTitle(), screenTab);
+            tabs.add(screenTab);
         }
-        this.tabNavigation = MenuTabBar.builder(this.tabManager, this.width)
-                .addTabs(tabs)
-                .build();
+        this.tabNavigation = tabBuilder.build();
         this.tabNavigation.selectTab(0, false);
         if(!config.hasSingleDefaultTab()) {
             this.addRenderableWidget(this.tabNavigation);
@@ -76,7 +78,7 @@ public class ConfigScreen extends Screen {
     }
 
     private void anyWidgetChanged() {
-        boolean allValid = Arrays.stream(this.tabs).allMatch(ConfigScreenTab::allValid);
+        boolean allValid = this.tabs.stream().allMatch(ConfigScreenTab::allValid);
         if(this.saveButton != null) {
             this.saveButton.active = allValid;
             this.saveButton.setTooltip(allValid ? null : Tooltip.create(Component.translatable("reconfigure.save.tooltip.disabled")));
@@ -85,7 +87,7 @@ public class ConfigScreen extends Screen {
 
     @Override
     public void onClose() {
-        this.minecraft.setScreenAndShow(parent);
+        this.minecraft.gui.setScreen(parent);
     }
 
     @Override

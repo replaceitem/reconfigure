@@ -24,7 +24,7 @@ public class ColorUtil {
      */
     private static float getRgbComponent(float k, float hue, float saturation, float value) {
         float p = Math.abs(Mth.frac(hue + k) * 6.0f - 3.0f);
-        return value * Mth.lerp(saturation, 1.0f, Mth.clamp(p-1, 0, 1));
+        return value * Mth.lerp(saturation, 1.0f, Math.clamp(p-1, 0, 1));
     }
 
     public static HSVColor rgbToHsvFloats(int rgb) {

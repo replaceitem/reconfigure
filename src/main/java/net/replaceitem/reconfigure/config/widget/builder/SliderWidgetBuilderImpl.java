@@ -1,7 +1,6 @@
 package net.replaceitem.reconfigure.config.widget.builder;
 
 import net.minecraft.network.chat.Component;
-import net.minecraft.util.Mth;
 import net.replaceitem.reconfigure.api.widget.SliderWidgetBuilder;
 import net.replaceitem.reconfigure.config.BaseSettings;
 import net.replaceitem.reconfigure.config.PropertyHolder;
@@ -92,7 +91,7 @@ public abstract class SliderWidgetBuilderImpl<SELF extends SliderWidgetBuilderIm
         @Override
         protected Function<Integer, Double> defaultNumberToControl(Integer min, Integer max) {
             int diff = max - min;
-            return value -> ((double) (Mth.clamp(value, min, max) - min)) / diff;
+            return value -> ((double) (Math.clamp(value, min, max) - min)) / diff;
         }
 
         @Override
@@ -121,7 +120,7 @@ public abstract class SliderWidgetBuilderImpl<SELF extends SliderWidgetBuilderIm
         @Override
         protected Function<Double, Double> defaultNumberToControl(Double min, Double max) {
             double diff = max - min;
-            return value -> (Mth.clamp(value, min, max) - min) / diff;
+            return value -> (Math.clamp(value, min, max) - min) / diff;
         }
 
         @Override

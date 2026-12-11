@@ -1,19 +1,18 @@
 package net.replaceitem.reconfigure.util;
 
 import com.mojang.blaze3d.vertex.VertexConsumer;
-import com.mojang.renderpearl.api.pipeline.RenderPipeline;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.client.gui.navigation.ScreenAxis;
 import net.minecraft.client.gui.navigation.ScreenRectangle;
 import net.minecraft.client.gui.render.TextureSetup;
-import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.client.renderer.state.gui.GuiElementRenderState;
 import net.minecraft.util.Mth;
 import org.joml.Matrix3x2f;
 import org.jspecify.annotations.Nullable;
 
 public record ColoredAxisQuadGuiElementRenderState(
-        RenderPipeline pipeline,
+        GuiPipeline pipeline,
         TextureSetup textureSetup,
         Matrix3x2f pose,
         float x0,
@@ -27,7 +26,7 @@ public record ColoredAxisQuadGuiElementRenderState(
         @Nullable ScreenRectangle bounds
 ) implements GuiElementRenderState {
     public ColoredAxisQuadGuiElementRenderState(
-            RenderPipeline pipeline, TextureSetup textureSetup, Matrix3x2f pose, float x0, float y0, float x1, float y1, int col1, int col2, ScreenAxis axis, @Nullable ScreenRectangle scissorArea
+            GuiPipeline pipeline, TextureSetup textureSetup, Matrix3x2f pose, float x0, float y0, float x1, float y1, int col1, int col2, ScreenAxis axis, @Nullable ScreenRectangle scissorArea
     ) {
         this(pipeline, textureSetup, pose, x0, y0, x1, y1, col1, col2, axis, scissorArea, createBounds(x0, y0, x1, y1, pose, scissorArea));
     }
@@ -48,7 +47,7 @@ public record ColoredAxisQuadGuiElementRenderState(
 
     public static ColoredAxisQuadGuiElementRenderState draw(GuiGraphicsExtractor context, float x0, float y0, float x1, float y1, int col1, int col2, ScreenAxis axis) {
         return new ColoredAxisQuadGuiElementRenderState(
-                RenderPipelines.GUI, TextureSetup.noTexture(), new Matrix3x2f(context.pose()), x0, y0, x1, y1, col1, col2, axis, context.scissorStack.peek()
+                GuiPipeline.DEFAULT, TextureSetup.noTexture(), new Matrix3x2f(context.pose()), x0, y0, x1, y1, col1, col2, axis, context.scissorStack.peek()
         );
     }
 }

@@ -40,10 +40,10 @@ public abstract class ConfigWidget extends PositioningSelectionListEntry<ConfigW
     }
 
     @Override
-    public void extractContent(GuiGraphicsExtractor graphics, int mouseX, int mouseY, boolean hovered, float a) {
+    public void extractContent(GuiGraphicsExtractor graphics, boolean hovered) {
         graphics.fill(this.getContentX(), this.getContentY(), this.getContentRight(), this.getContentBottom(), ARGB.color(60, CommonColors.BLACK));
         for (AbstractWidget child : children) {
-            child.extractRenderState(graphics, mouseX, mouseY, a);
+            child.extractRenderState(graphics);
         }
     }
 

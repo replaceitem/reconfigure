@@ -33,7 +33,7 @@ public class ColorPlanePickerWidget extends AbstractWidget {
     }
 
     @Override
-    protected void extractWidgetRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float a) {
+    protected void extractWidgetRenderState(GuiGraphicsExtractor graphics) {
         graphics.fill(getX(), getY(), getRight(), getBottom(), CommonColors.LIGHT_GRAY);
         renderHsvGradient(graphics);
         if (hasSelection) {
@@ -42,7 +42,7 @@ public class ColorPlanePickerWidget extends AbstractWidget {
                     graphics,
                     (float) Mth.lerp(colorX, colorRect.left(), colorRect.right()),
                     (float) Mth.lerp(colorY, colorRect.top(), colorRect.bottom()),
-                    ARGB.srgbLerp(Mth.clamp((float) colorY * 2 - 1, 0, 1), CommonColors.BLACK, CommonColors.WHITE)
+                    ARGB.srgbLerp(Math.clamp((float) colorY * 2 - 1, 0, 1), CommonColors.BLACK, CommonColors.WHITE)
             );
         }
     }
@@ -82,8 +82,8 @@ public class ColorPlanePickerWidget extends AbstractWidget {
     private void setColorAtMouse(double mouseX, double mouseY) {
         ScreenRectangle colorRect = getColorRect();
         this.setColor(
-                Math.abs(Mth.clamp(Mth.inverseLerp(mouseX, colorRect.left(), colorRect.right()), 0, 1)),
-                Math.abs(Mth.clamp(Mth.inverseLerp(mouseY, colorRect.top(), colorRect.bottom()), 0, 1))
+                Math.abs(Math.clamp(Mth.inverseLerp(mouseX, colorRect.left(), colorRect.right()), 0, 1)),
+                Math.abs(Math.clamp(Mth.inverseLerp(mouseY, colorRect.top(), colorRect.bottom()), 0, 1))
         );
     }
 
@@ -104,8 +104,8 @@ public class ColorPlanePickerWidget extends AbstractWidget {
         // copied from shader:
         // vec3 hsv = vec3(color.r, clamp((color.gb-vec2(0.0,1.0)) * vec2(2.0,-2.0), 0.0, 1.0));
         float hue = (float) colorX;
-        float saturation = Math.abs(Mth.clamp(((float) colorY) * 2.0f, 0, 1));
-        float value = Math.abs(Mth.clamp((((float) colorY) - 1) * -2, 0, 1));
+        float saturation = Math.abs(Math.clamp(((float) colorY) * 2.0f, 0, 1));
+        float value = Math.abs(Math.clamp((((float) colorY) - 1) * -2, 0, 1));
         this.onColorChanged(hue, saturation, value);
     }
 

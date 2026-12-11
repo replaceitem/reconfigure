@@ -34,7 +34,7 @@ public class GradientSlider extends AbstractSliderButton {
     }
 
     @Override
-    public void extractWidgetRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float a) {
+    public void extractWidgetRenderState(GuiGraphicsExtractor graphics) {
         graphics.fill(getX(), getY(), getRight(), getBottom(), CommonColors.BLACK);
         if(ARGB.alpha(colorSupplier.get(0)) < 255 || ARGB.alpha(colorSupplier.get(1)) < 255) {
             graphics.fill(getX()+1, getY()+1, getRight()-1, getBottom()-1, CommonColors.WHITE);

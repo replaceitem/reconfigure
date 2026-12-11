@@ -22,9 +22,9 @@
         "reconfigure-testmod.mixins.json"
     ],
     "depends": {
-        "fabricloader": ">=0.18.4",
-        "fabric-api": ">=0.160.5",
-        "minecraft": ">=26.3",
+        "fabricloader": ">=0.20.1",
+        "fabric-api": ">=0.169.2",
+        "minecraft": ">=26.4",
         "reconfigure": "${version}"
     },
     "custom": {

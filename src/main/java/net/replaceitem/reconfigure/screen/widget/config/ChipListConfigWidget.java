@@ -11,7 +11,6 @@ import net.minecraft.client.gui.layouts.GridLayout;
 import net.minecraft.client.input.MouseButtonEvent;
 import net.minecraft.network.chat.Component;
 import net.minecraft.util.ARGB;
-import net.minecraft.util.Mth;
 import net.replaceitem.reconfigure.config.BaseSettings;
 import net.replaceitem.reconfigure.config.property.PropertyImpl;
 import net.replaceitem.reconfigure.screen.ConfigWidgetList;
@@ -128,7 +127,7 @@ public class ChipListConfigWidget extends PropertyConfigWidget<List<String>> {
         private final Font textRenderer;
 
         public Chip(Font textRenderer, String value) {
-            super(textRenderer, Mth.clamp(textRenderer.width(value) + 8 + 2 + REMOVE_BUTTON_SIZE, 50, 250), 20, Component.empty());
+            super(textRenderer, Math.clamp(textRenderer.width(value) + 8 + 2 + REMOVE_BUTTON_SIZE, 50, 250), 20, Component.empty());
             this.textRenderer = textRenderer;
             this.setMaxLength(Integer.MAX_VALUE);
             this.setValue(value);
@@ -141,10 +140,10 @@ public class ChipListConfigWidget extends PropertyConfigWidget<List<String>> {
         public static final int REMOVE_BUTTON_SIZE = 10;
 
         @Override
-        public void extractWidgetRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float a) {
-            super.extractWidgetRenderState(graphics, mouseX, mouseY, a);
+        public void extractWidgetRenderState(GuiGraphicsExtractor graphics) {
+            super.extractWidgetRenderState(graphics);
             graphics.centeredText(this.textRenderer, REMOVE_TEXT, getRight() - height/2, getY() + height/2 - textRenderer.lineHeight/2, 0xFFFFFFFF);
-            boolean removeHovered = removeButtonHovered(mouseX, mouseY);
+            boolean removeHovered = removeButtonHovered(graphics.mouseX(), graphics.mouseY());
             int backgroundColor = ARGB.color(removeHovered ? 128 : 64, 255, 255, 255);
             graphics.fill(getRight() - height/2 - REMOVE_BUTTON_SIZE/2, getY() + height/2 - REMOVE_BUTTON_SIZE/2, getRight() - height/2 + REMOVE_BUTTON_SIZE/2, getY() + height/2 + REMOVE_BUTTON_SIZE/2, backgroundColor);
             if(removeHovered) {

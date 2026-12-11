@@ -27,11 +27,6 @@ public class ConfigScreenTab implements Tab {
     }
 
     @Override
-    public Component getTabTitle() {
-        return this.tab.getTitle();
-    }
-
-    @Override
     public Component getTabExtraNarration() {
         return this.tab.getTitle();
     }
